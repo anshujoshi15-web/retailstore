@@ -68,8 +68,8 @@ export function Cart({ dialog, items, update }) {
             <p>Save your private tracking code · {order.receipt}</p>
             <Request
               path={"orders/" + order.id + "/payment-sent"}
-              fields={{ txHash: "Transaction hash (optional)" }}
-              label="I sent payment"
+              fields={{ txHash: "Base transaction hash" }}
+              label="Submit for verification"
               extra={{ receipt: order.receipt }}
             />
             <button onClick={() => setOrder(null)}>Dismiss receipt</button>

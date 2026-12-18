@@ -46,18 +46,72 @@ export default async function handler(req, res) {
         );
         if (!admin && !list.length)
           return fail(404, "Check your order and receipt code");
-        if (admin && b.tracking) {
+        if (admin && (b.tracking || b.verify)) {
           const order = list.find((o) => o.id === Number(b.id));
           if (!order) return fail(404, "Order not found");
-          order.tracking = String(b.tracking).slice(0, 180);
+          if (b.verify) {
+            if (
+              order.status !== "under review" ||
+              !order.txHash ||
+              order.txHash !== b.verify
+            )
+              return fail(
+                400,
+                "Enter the exact hash after checking the transfer",
+              );
+            if (
+              list.some(
+                (x) =>
+                  x.id !== order.id &&
+                  x.verified &&
+                  x.txHash?.toLowerCase() === order.txHash.toLowerCase(),
+              )
+            )
+              return fail(409, "Transfer already credited");
+            order.verified = true;
+            order.status = "paid";
+          }
+          if (b.tracking) {
+            if (!order.verified) return fail(400, "Confirm payment first");
+            order.tracking = String(b.tracking).slice(0, 180);
+            order.status = "shipped";
+          }
           S.save(data);
         }
         return send({
-          orders: list.map(({ id, status, tracking }) => ({
-            id,
-            status,
-            tracking,
-          })),
+          orders: list.map(
+            ({
+              id,
+              status,
+              tracking,
+              txHash,
+              paymentCurrency,
+              paymentAmount,
+              walletAddress,
+              items,
+              address,
+              customerName,
+              email,
+              note,
+            }) => ({
+              ...(admin
+                ? {
+                    txHash,
+                    paymentCurrency,
+                    paymentAmount,
+                    walletAddress,
+                    items,
+                    address,
+                    customerName,
+                    email,
+                    note,
+                  }
+                : {}),
+              id,
+              status,
+              tracking,
+            }),
+          ),
           ...(admin
             ? {
                 creators: data.creators || [],
@@ -100,7 +154,7 @@ export default async function handler(req, res) {
         )
           return fail(403, "Order receipt required");
         S.markPaymentSent(data, id, b.txHash);
-        return send({ status: "payment sent" });
+        return send({ status: "under review" });
       }
       if (path === "quotes") return send(S.requestQuote(data, b));
       if (path === "claims") return send(S.fileClaim(data, b));

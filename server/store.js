@@ -75,7 +75,9 @@ function load() {
 }
 
 function save(data) {
-  fs.writeFileSync(STORE_PATH, JSON.stringify(data, null, 2) + "\n", "utf8");
+  const tmp = STORE_PATH + "." + process.pid + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(data), { mode: 0o600 });
+  fs.renameSync(tmp, STORE_PATH);
 }
 
 // ------------------------------------------------------------------ catalog
@@ -213,7 +215,10 @@ async function getEthUsd(data, force) {
   const asOf = new Date().toISOString();
   data.lastEthUsd = rate;
   data.lastEthUsdAt = asOf;
-  save(data);
+  const fresh = load();
+  fresh.lastEthUsd = rate;
+  fresh.lastEthUsdAt = asOf;
+  save(fresh);
   return { ethUsd: rate, asOf, source };
 }
 
@@ -289,6 +294,9 @@ async function placeOrder(data, body) {
       ethUsdRate = Number(body.ethUsdRate);
     } else {
       const q = await getEthUsd(data);
+      if (q.source === "last-known")
+        throw Error("Fresh ETH rate unavailable. Please choose USDC.");
+      Object.assign(data, load());
       ethUsdRate = q.ethUsd;
     }
     paymentAmount = (totalUsd / ethUsdRate).toFixed(6);
@@ -324,7 +332,11 @@ async function placeOrder(data, body) {
 function markPaymentSent(data, id, txHash) {
   const order = data.orders.find((o) => o.id === id);
   if (!order) throw new Error("order not found: " + id);
-  order.status = "payment sent";
+  if (order.status !== "awaiting payment" && order.status !== "under review")
+    throw Error("Order already processed");
+  if (!/^0x[0-9a-f]{64}$/i.test(txHash))
+    throw Error("Enter a valid Base transaction hash");
+  order.status = "under review";
   if (txHash) order.txHash = String(txHash).slice(0, 200);
   save(data);
   return order;

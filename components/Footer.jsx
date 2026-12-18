@@ -4,9 +4,12 @@ export default function Footer({ openCart, filter, affiliate }) {
       <div className="footGrid">
         <div>
           <a className="word" href="/">
-            CHRISHÉLLE
+            <img src="/hoj.webp" alt="" width="56" height="56" />
+            <span>
+              CHRISHÉLLE<small>BY THE HOUSE OF JOSHI</small>
+            </span>
           </a>
-          <p>By The House of Joshi</p>
+
           <a href="https://thehouseofjoshi.com/">Visit the House ↗</a>
         </div>
         <div>

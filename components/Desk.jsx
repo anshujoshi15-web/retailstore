@@ -14,7 +14,9 @@ export default function Desk({ view }) {
           "Content-Type": "application/json",
           Authorization: owner ? "Bearer " + b.token : "",
         },
-        body: JSON.stringify(owner ? { id: b.id, tracking: b.tracking } : b),
+        body: JSON.stringify(
+          owner ? { id: b.id, tracking: b.tracking, verify: b.verify } : b,
+        ),
       });
       const data = await r.json();
       if (!r.ok) throw Error(data.error);
@@ -85,6 +87,11 @@ export default function Desk({ view }) {
               <input type="password" name="token" required />
             </label>
             <label>
+              After independently verifying the Base transfer, enter its full
+              hash to mark paid
+              <input name="verify" />
+            </label>
+            <label>
               Carrier reference (optional)
               <input name="tracking" />
             </label>
@@ -108,6 +115,23 @@ export default function Desk({ view }) {
           {result.orders.map((o) => (
             <article key={o.id}>
               #{o.id} · {o.status} · {o.tracking || "No tracking yet"}
+              {admin && (
+                <>
+                  <p>
+                    {o.paymentAmount} {o.paymentCurrency} → {o.walletAddress}
+                  </p>
+                  <p>{o.txHash}</p>
+                  <p>
+                    {o.customerName} · {o.email} · {o.address}
+                  </p>
+                  {o.items.map((x, i) => (
+                    <p key={i}>
+                      {x.qty} × {x.name} {x.detail} {x.design}
+                    </p>
+                  ))}
+                  {o.note}
+                </>
+              )}
             </article>
           ))}
           {result.creators?.map((c) => (

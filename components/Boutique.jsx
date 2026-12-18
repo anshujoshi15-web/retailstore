@@ -1,3 +1,4 @@
+import Wallet from "./Wallet";
 import { useRef, useState } from "react";
 export const departments = [
   ["House Originals", "/collections/garments"],
@@ -12,7 +13,10 @@ export function Header({ items, openCart }) {
   return (
     <header className="mast">
       <a className="word" href="/">
-        CHRISHÉLLE<small>BY THE HOUSE OF JOSHI</small>
+        <img src="/hoj.webp" alt="" width="56" height="56" />
+        <span>
+          CHRISHÉLLE<small>BY THE HOUSE OF JOSHI</small>
+        </span>
       </a>
       <nav>
         <a href="/#door-house">Shop</a>
@@ -21,9 +25,12 @@ export function Header({ items, openCart }) {
         <a href="/search">Search</a>
         <a href="/wishlist">♡ Wishlist</a>
       </nav>
-      <button onClick={openCart}>
-        Bag · {items.reduce((n, x) => n + x.qty, 0)}
-      </button>
+      <div className="actions">
+        <Wallet />
+        <button onClick={openCart}>
+          Bag · {items.reduce((n, x) => n + x.qty, 0)}
+        </button>
+      </div>
     </header>
   );
 }

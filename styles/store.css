@@ -1195,7 +1195,7 @@ textarea,
 .houseFooter a:hover,
 .houseFooter button:hover {
   color: #97ffe4;
-  text-decoration: underline;
+  text-decoration: none;
 }
 .houseFooter p {
   max-width: 30ch;
@@ -1337,8 +1337,8 @@ dialog::backdrop {
 }
 .depts a:hover,
 .mast a:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  text-decoration: none;
+  color: #903478;
 }
 .houseFooter {
   background: linear-gradient(120deg, #281020, #522343);
@@ -1442,5 +1442,169 @@ dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .ring {
     transition: none;
+  }
+}
+/* Plum, orchid and champagne */
+a,
+a:hover,
+a:focus,
+button:hover {
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid #c85192;
+  outline-offset: 4px;
+}
+.mast,
+.houseFooter {
+  background: linear-gradient(118deg, #310525, #52113f 66%, #34092d);
+  color: #fff5ee;
+}
+.mast {
+  padding: 14px 4%;
+  gap: 12px;
+  border-bottom: 2px solid #e9bc73;
+}
+.mast nav a {
+  color: #fff3f9;
+}
+.mast nav a:hover,
+.mast a.word,
+.houseFooter .word {
+  color: #ffdf9f;
+}
+.mast .word,
+.houseFooter .word {
+  display: inline-flex;
+  align-items: center;
+  font: 22px Georgia;
+  letter-spacing: 0.08em;
+  gap: 9px;
+}
+.word img {
+  object-fit: contain;
+}
+.word span {
+  border-left: 1px solid #cc965f;
+  padding-left: 12px;
+}
+.word small {
+  font: 9px system-ui;
+  letter-spacing: 0.22em;
+  margin-top: 6px;
+}
+.actions,
+.connect {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.actions button {
+  font-size: 13px;
+  padding: 12px 15px;
+  background: #ffffff17;
+  color: #fff;
+  border: 1px solid #f4d8c16b;
+}
+.actions .connect {
+  background: linear-gradient(120deg, #ffdc9a, #ffbcd7);
+  color: #421230;
+}
+.actions button:hover,
+.cta:hover {
+  background: #fff0cb;
+  color: #41112e;
+}
+.walletPanel {
+  border: 1px solid #ffd38c;
+  border-radius: 28px;
+  padding: 32px;
+  background: linear-gradient(135deg, #fff9e9, #ffe5f2, #eae3ff);
+  color: #431435;
+  width: min(420px, 92vw);
+  overflow-wrap: anywhere;
+}
+.walletPanel::backdrop {
+  background: #24082399;
+  backdrop-filter: blur(8px);
+}
+.walletPanel h2 {
+  font: 32px Georgia;
+}
+.walletPanel button {
+  margin: 5px 4px;
+}
+.walletPanel .exit {
+  float: right;
+}
+.stage {
+  background: linear-gradient(125deg, #ffddf1, #e3dcff 52%, #a9f8ed);
+}
+.copy em {
+  color: #92255d;
+}
+.cta,
+.product button,
+.stepper button {
+  background: linear-gradient(115deg, #591449, #9d295d);
+  color: white;
+}
+.depts {
+  background: linear-gradient(110deg, #ffeac2, #ffdbe7, #eadfff, #c8f9ef);
+  gap: 12px;
+}
+.depts a {
+  font: 17px Georgia;
+}
+.product {
+  border-color: #efdcca;
+  box-shadow: 0 14px 30px #6011380c;
+}
+.product a:hover,
+.depts a:hover {
+  color: #9d245f;
+}
+.shelves:has(> .product:only-child) {
+  grid-template-columns: minmax(0, 540px);
+  justify-content: center;
+}
+article {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1150px) {
+  .mast nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 4vw;
+  }
+}
+@media (max-width: 620px) {
+  .mast {
+    justify-content: center;
+  }
+  .mast nav {
+    gap: 3vw;
+  }
+  .actions {
+    width: 100%;
+    justify-content: center;
+  }
+  .mast .word img {
+    width: 42px;
+    height: 42px;
+  }
+  .mast .word {
+    font-size: 21px;
+  }
+  .mast {
+    padding: 10px;
+    gap: 9px;
+  }
+  .actions button {
+    padding: 8px 16px;
+  }
+  .depts a {
+    font-size: 15px;
   }
 }

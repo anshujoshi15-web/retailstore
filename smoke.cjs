@@ -20,7 +20,14 @@ async function test(){
  assert.ok(order.receipt)
  const path='orders/'+order.id+'/payment-sent'
  assert.equal((await request(path,{})).status,403)
- assert.equal((await request(path,{receipt:order.receipt})).status,200)
+ assert.equal((await request(path,{receipt:order.receipt})).status,400)
+ const txHash='0x'+'f'.repeat(64)
+ assert.equal((await request(path,{receipt:order.receipt,txHash})).result.status,'under review')
+ const confirm={id:order.id,verify:txHash}
+ assert.equal((await request('dashboard',confirm)).status,403)
+ assert.equal((await request('dashboard',confirm,true)).result.orders[0].status,'paid')
+ assert.equal((await request(path,{receipt:order.receipt,txHash})).status,400)
+ assert.match(html,/Connect Wallet/)
  console.log('Store smoke tests passed')
 }
 test().finally(()=>fs.rmSync(process.env.RETAIL_STORE_PATH,{force:true}))
