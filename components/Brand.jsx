@@ -6,7 +6,7 @@ export default function Brand() {
           alt="CHRISHÉLLE by The House of Joshi" />
       ) : (
         <>
-          <img src="/hoj.webp" alt="" width="56" height="56" />
+          <img src="/HOJ_Logo_160x160.png" alt="" width="56" height="56" />
           <span>CHRISHÉLLE<small>BY THE HOUSE OF JOSHI</small></span>
         </>
       )}
