@@ -655,13 +655,6 @@ nav a:hover {
   z-index: -1;
   transition: translate 0.5s ease-out;
 }
-.art.alternate {
-  inset: 0 5% 0 auto;
-  aspect-ratio: 1;
-  background-image: url(/grid.webp);
-  background-size: 300% 200%;
-  mask-image: radial-gradient(ellipse, #000 58%, transparent 72%);
-}
 .copy {
   padding-left: 2vw;
 }
@@ -852,10 +845,6 @@ main {
     background-size: cover;
     background-position: 91% center;
     mask-image: linear-gradient(black 78%, transparent);
-  }
-  .art.alternate {
-    height: 80vw;
-    right: 10%;
   }
   .copy {
     padding: 0;
@@ -1617,4 +1606,18 @@ article {
   aspect-ratio: 3.25;
   object-fit: cover;
   border-radius: 10px;
+}
+
+.art.scene {
+  background: none;
+  width: 104%;
+  height: 104%;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .art.scene {
+    width: 212.5vw;
+    height: 85vw;
+    left: -96.75vw;
+  }
 }

@@ -1,3 +1,4 @@
+import FeatureArt from "../components/FeatureArt";
 import { Header, Showroom, Studio, departments } from "../components/Boutique";
 import Desk from "../components/Desk";
 import Head from "next/head";
@@ -241,12 +242,7 @@ export default function Store({
         <>
           {" "}
           <section className="stage">
-            <div
-              className={slide ? "art alternate" : "art"}
-              style={{
-                backgroundPosition: slide ? positions[slide * 2] : undefined,
-              }}
-            />
+            <FeatureArt slide={slide} />
             <div className="copy" aria-live="polite">
               <div className="kicker">By The House of Joshi</div>
               <h1>
