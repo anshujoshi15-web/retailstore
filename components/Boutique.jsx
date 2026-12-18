@@ -1,3 +1,4 @@
+import Brand from "./Brand";
 import Wallet from "./Wallet";
 import { useRef, useState } from "react";
 export const departments = [
@@ -12,12 +13,7 @@ export const departments = [
 export function Header({ items, openCart }) {
   return (
     <header className="mast">
-      <a className="word" href="/">
-        <img src="/hoj.webp" alt="" width="56" height="56" />
-        <span>
-          CHRISHÉLLE<small>BY THE HOUSE OF JOSHI</small>
-        </span>
-      </a>
+      <Brand />
       <nav>
         <a href="/#door-house">Shop</a>
         <a href="/showroom">3D Showroom</a>

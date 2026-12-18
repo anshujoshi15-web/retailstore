@@ -1,14 +1,10 @@
+import Brand from "./Brand";
 export default function Footer({ openCart, filter, affiliate }) {
   return (
     <footer className="houseFooter">
       <div className="footGrid">
         <div>
-          <a className="word" href="/">
-            <img src="/hoj.webp" alt="" width="56" height="56" />
-            <span>
-              CHRISHÉLLE<small>BY THE HOUSE OF JOSHI</small>
-            </span>
-          </a>
+          <Brand />
 
           <a href="https://thehouseofjoshi.com/">Visit the House ↗</a>
         </div>

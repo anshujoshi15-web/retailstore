@@ -1608,3 +1608,13 @@ article {
     font-size: 15px;
   }
 }
+
+.mast .word img.fullWordmark,
+.houseFooter .word img.fullWordmark {
+  width: min(255px, 75vw);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 3.25;
+  object-fit: cover;
+  border-radius: 10px;
+}
