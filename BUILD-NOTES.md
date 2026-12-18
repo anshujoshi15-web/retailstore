@@ -1,1 +1,1 @@
-House of Joshi retail store. Expanded Next.js prototype. Production payment verification, authentication and supplier integration remain pending.
+CHRISHÉLLE uses a single Next.js server. See README.md for setup and limitations. This is a retail prototype. Do not use it to process live payments.
