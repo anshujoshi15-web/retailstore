@@ -92,7 +92,7 @@ function money(cents) {
 // ------------------------------------------------------------------ trending
 function getStorefront(data) {
   return {
-    associatesTag: data.settings.associatesTag || "",
+    associatesTag: data.settings.associatesTag || CONFIG.associates.tag || "",
     trending: data.trending.map((t) => ({ ...t })),
     trendingRefreshedAt: data.trendingRefreshedAt,
     walletAddress: data.settings.walletAddress,

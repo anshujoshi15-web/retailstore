@@ -12,6 +12,8 @@ async function test(){
  const page=require('./.next/server/pages/index.js')
  const html=require('react-dom/server').renderToStaticMarkup(require('react').createElement(page.default,page.getServerSideProps().props))
  assert.match(html,/Back to top/)
+ assert.equal((html.match(/tag=000000101-20/g)||[]).length,8)
+ assert.match(html,/As an Amazon Associate/)
  assert.equal((await request('catalog')).result.products.length,11)
  assert.equal((await request('settings',{})).status,403)
  assert.equal((await request('orders')).status,403)

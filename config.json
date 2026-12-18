@@ -1,1 +1,204 @@
-{"associates":{"note":"Amazon Associates tag. EMPTY until Queen fills in her link/tag when the store reaches her. The disclosure on the site must stay honest: it may only claim Associates participation once a real tag is set.","tag":""},"chain":{"name":"Base","note":"Crypto only. No Stripe, no Shopify, no card payments, no fiat checkout. Everything the House sells directly is paid in crypto. Amazon trending items are affiliate links out to Amazon — the customer pays Amazon there.","paymentCurrencies":["USDC","ETH"]},"ethQuote":{"cacheSeconds":300,"fallback":"https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd","note":"Public endpoints, no key. If both fail, the server falls back to the last-known rate saved in data.json; if there is no last-known rate, ETH checkout returns an error instead of guessing a rate.","primary":"https://api.coinbase.com/v2/exchange-rates?currency=ETH"},"name":"House of Joshi — Retail Store","products":[{"blurb":"The House dragon crest on the classic Gildan 18500 pullover. Printed to order and shipped straight to you — and priced below the same sweatshirt without the logo. The logo removes a markup; it never adds one.","compareAtCents":5499,"detailLabel":"Size","detailOptions":["S","M","L","XL","2XL"],"key":"hoodie-logo","name":"House Logo Hoodie — Gildan 18500","priceCents":4999,"section":"garments","supplierNote":"Print-on-demand via Printful (free plan). Nothing held, nothing stocked."},{"blurb":"The identical sweatshirt, same brand, same blank — no House logo. It costs more than the one with the logo on it. That is the point: the value goes to the people.","detailLabel":"Size","detailOptions":["S","M","L","XL","2XL"],"key":"hoodie-plain","name":"Gildan 18500 Pullover — No Logo","priceCents":5499,"section":"garments","supplierNote":"Print-on-demand, shipped direct. Nothing held, nothing stocked."},{"blurb":"The House's own book, printed one copy at a time when you order it. No warehouse, no stockpile — your copy is made for you.","key":"house-book","name":"House Book — Paperback","priceCents":999,"section":"books","supplierNote":"Print-on-demand via Amazon KDP. Free ISBN, printed per order."},{"blurb":"Dragons and friends to color, made for children. Printed to order at 300 DPI, the way a coloring book should be.","key":"coloring-book","name":"House Coloring Book — For Kids","priceCents":999,"section":"books","supplierNote":"Print-on-demand via Amazon KDP. Printed per order, nothing stocked."},{"blurb":"Your dragon — the one that is yours — printed on canvas, gallery style. Put your dragon's name or token reference in the order note so the House prints the right one. Big prints need a high-resolution dragon file (300 DPI at print size); the House confirms before printing.","key":"dragon-canvas","name":"Your Dragon on Canvas — 18×24","priceCents":5999,"section":"prints","supplierNote":"Print-on-demand via Printful. Made to order, shipped direct."},{"blurb":"Your dragon as a poster-size print. Put your dragon's name or token reference in the order note. The House confirms the artwork file is print-ready before it goes to press.","key":"dragon-poster","name":"Your Dragon Poster — 18×24","priceCents":2499,"section":"prints","supplierNote":"Print-on-demand via Gelato, printed near you. Made to order."},{"blurb":"Gold, the metal the eggs are backed by. Sold through our bullion partner and shipped insured, direct to you.","key":"bullion-gold-bar","name":"Gold Bar","priceCents":null,"section":"bullion","supplierNote":"White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."},{"blurb":"Silver bar, shipped insured and unbranded by our bullion partner.","key":"bullion-silver-bar","name":"Silver Bar","priceCents":null,"section":"bullion","supplierNote":"White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."},{"blurb":"Platinum bar, shipped insured and unbranded by our bullion partner.","key":"bullion-platinum-bar","name":"Platinum Bar","priceCents":null,"section":"bullion","supplierNote":"White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."},{"blurb":"Gold coin, shipped insured and unbranded by our bullion partner.","key":"bullion-gold-coin","name":"Gold Coin","priceCents":null,"section":"bullion","supplierNote":"White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."},{"blurb":"Silver coin, shipped insured and unbranded by our bullion partner.","key":"bullion-silver-coin","name":"Silver Coin","priceCents":null,"section":"bullion","supplierNote":"White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."}],"redemption":{"flow":["Grade your NFT (always available)","Grading produces a claim ticket with the verified weight","Take the claim ticket to the retail store","At the store the gold is deducted from the vault and you are paid in BTC (weight × spot price, converted to BTC)","The NFT is burned or locked at redemption so it cannot be redeemed twice"],"note":"BTC payout plumbing is a later build, not this code pass. This pass records the claim; the vault deduction and BTC payment happen at the store counter."},"trending":{"items":[{"amazonUrl":"https://www.amazon.com/dp/B0D2JGYX3F","category":"Toys & Games","name":"Nex Playground Active Play System","note":"Top Amazon listing sells more than 100,000 units a month; motion-camera console parents are picking for winter.","rank":1},{"amazonUrl":"https://www.amazon.com/dp/B0GHYFH499","category":"Toys & Games","name":"LEGO Pokémon SMART Play: Training House with Pikachu 72164","note":"Searches for the LEGO Smart Brick up roughly 820% year on year; Pokémon line is the Christmas pick.","rank":2},{"amazonUrl":"https://www.amazon.com/dp/B0GN45M2TY","category":"Beauty & Personal Care","name":"KitschPop Paddle Brush (Haze Blue)","note":"On Southern Savers' Dec 3 list of what everyone is buying on Amazon this week.","rank":3},{"amazonUrl":"https://www.amazon.com/dp/B0C768WC78","category":"Sports & Outdoors","name":"HydroJug Traveler 40oz Insulated Bottle","note":"On Southern Savers' Dec 3 list of Amazon's top sellers this week.","rank":4},{"amazonUrl":"https://www.amazon.com/dp/B0FMTSRKYL","category":"Home & Kitchen","name":"Keurig K-Mini Single Serve Coffee Maker","note":"Listed among the best Amazon Christmas deals (Dec 2) at 44% off.","rank":5},{"amazonUrl":"https://www.amazon.com/dp/B0B9YHX8DX","category":"Beauty & Personal Care","name":"Wonderskin Wonder Blading Lip Stain Masque","note":"Blew up in TikTok videos; featured in BuzzFeed's December Amazon-finds roundup (Dec 3).","rank":6},{"amazonUrl":"https://www.amazon.com/dp/B0DDLCLFFX","category":"Electronics","name":"DJI Mic Mini Wireless Microphone","note":"Searches for podcast microphones up 115% this year, per Google's 2026 Holiday 100 report.","rank":7},{"amazonUrl":"https://www.amazon.com/dp/B0G7YQGM2L","category":"Automotive","name":"HPBS 5000A Jump Starter with Air Compressor","note":"On Southern Savers' list of what everyone bought on Amazon this past week (Dec 3).","rank":8}],"refreshedAt":"2026-12-08T18:10:19.195Z","sourceNote":"Roundup-sourced, NOT a live Amazon Movers & Shakers scrape — Amazon blocks the direct fetch. Items were gathered from Southern Savers (Dec 3), BuzzFeed's December Amazon-finds roundup (Dec 3), and Google's 2026 Holiday 100. Ranks are the shelf order, not verified live Movers & Shakers ranks. The daily refresh re-validates this curated list and re-dates it; it does not scrape Amazon."},"version":"1.0.0","wallet":{"address":"0x6736d2eA9807297F0e56967361B9410854B86a5f","note":"The House wallet. Verified live from the running store on 2026-12-08. Change it only in Store Setup or here — never invent a wallet address."}}
+{
+  "associates": {
+    "tag": "000000101-20"
+  },
+  "chain": {
+    "name": "Base",
+    "note": "Crypto only. No Stripe, no Shopify, no card payments, no fiat checkout. Everything the House sells directly is paid in crypto. Amazon trending items are affiliate links out to Amazon — the customer pays Amazon there.",
+    "paymentCurrencies": [
+      "USDC",
+      "ETH"
+    ]
+  },
+  "ethQuote": {
+    "cacheSeconds": 300,
+    "fallback": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+    "note": "Public endpoints, no key. If both fail, the server falls back to the last-known rate saved in data.json; if there is no last-known rate, ETH checkout returns an error instead of guessing a rate.",
+    "primary": "https://api.coinbase.com/v2/exchange-rates?currency=ETH"
+  },
+  "name": "House of Joshi — Retail Store",
+  "products": [
+    {
+      "blurb": "The House dragon crest on the classic Gildan 18500 pullover. Printed to order and shipped straight to you — and priced below the same sweatshirt without the logo. The logo removes a markup; it never adds one.",
+      "compareAtCents": 5499,
+      "detailLabel": "Size",
+      "detailOptions": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "key": "hoodie-logo",
+      "name": "House Logo Hoodie — Gildan 18500",
+      "priceCents": 4999,
+      "section": "garments",
+      "supplierNote": "Print-on-demand via Printful (free plan). Nothing held, nothing stocked."
+    },
+    {
+      "blurb": "The identical sweatshirt, same brand, same blank — no House logo. It costs more than the one with the logo on it. That is the point: the value goes to the people.",
+      "detailLabel": "Size",
+      "detailOptions": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ],
+      "key": "hoodie-plain",
+      "name": "Gildan 18500 Pullover — No Logo",
+      "priceCents": 5499,
+      "section": "garments",
+      "supplierNote": "Print-on-demand, shipped direct. Nothing held, nothing stocked."
+    },
+    {
+      "blurb": "The House's own book, printed one copy at a time when you order it. No warehouse, no stockpile — your copy is made for you.",
+      "key": "house-book",
+      "name": "House Book — Paperback",
+      "priceCents": 999,
+      "section": "books",
+      "supplierNote": "Print-on-demand via Amazon KDP. Free ISBN, printed per order."
+    },
+    {
+      "blurb": "Dragons and friends to color, made for children. Printed to order at 300 DPI, the way a coloring book should be.",
+      "key": "coloring-book",
+      "name": "House Coloring Book — For Kids",
+      "priceCents": 999,
+      "section": "books",
+      "supplierNote": "Print-on-demand via Amazon KDP. Printed per order, nothing stocked."
+    },
+    {
+      "blurb": "Your dragon — the one that is yours — printed on canvas, gallery style. Put your dragon's name or token reference in the order note so the House prints the right one. Big prints need a high-resolution dragon file (300 DPI at print size); the House confirms before printing.",
+      "key": "dragon-canvas",
+      "name": "Your Dragon on Canvas — 18×24",
+      "priceCents": 5999,
+      "section": "prints",
+      "supplierNote": "Print-on-demand via Printful. Made to order, shipped direct."
+    },
+    {
+      "blurb": "Your dragon as a poster-size print. Put your dragon's name or token reference in the order note. The House confirms the artwork file is print-ready before it goes to press.",
+      "key": "dragon-poster",
+      "name": "Your Dragon Poster — 18×24",
+      "priceCents": 2499,
+      "section": "prints",
+      "supplierNote": "Print-on-demand via Gelato, printed near you. Made to order."
+    },
+    {
+      "blurb": "Gold, the metal the eggs are backed by. Sold through our bullion partner and shipped insured, direct to you.",
+      "key": "bullion-gold-bar",
+      "name": "Gold Bar",
+      "priceCents": null,
+      "section": "bullion",
+      "supplierNote": "White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."
+    },
+    {
+      "blurb": "Silver bar, shipped insured and unbranded by our bullion partner.",
+      "key": "bullion-silver-bar",
+      "name": "Silver Bar",
+      "priceCents": null,
+      "section": "bullion",
+      "supplierNote": "White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."
+    },
+    {
+      "blurb": "Platinum bar, shipped insured and unbranded by our bullion partner.",
+      "key": "bullion-platinum-bar",
+      "name": "Platinum Bar",
+      "priceCents": null,
+      "section": "bullion",
+      "supplierNote": "White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."
+    },
+    {
+      "blurb": "Gold coin, shipped insured and unbranded by our bullion partner.",
+      "key": "bullion-gold-coin",
+      "name": "Gold Coin",
+      "priceCents": null,
+      "section": "bullion",
+      "supplierNote": "White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."
+    },
+    {
+      "blurb": "Silver coin, shipped insured and unbranded by our bullion partner.",
+      "key": "bullion-silver-coin",
+      "name": "Silver Coin",
+      "priceCents": null,
+      "section": "bullion",
+      "supplierNote": "White-label bullion dropship (Dorado Trade Group). Terms pending — price on request."
+    }
+  ],
+  "redemption": {
+    "flow": [
+      "Grade your NFT (always available)",
+      "Grading produces a claim ticket with the verified weight",
+      "Take the claim ticket to the retail store",
+      "At the store the gold is deducted from the vault and you are paid in BTC (weight × spot price, converted to BTC)",
+      "The NFT is burned or locked at redemption so it cannot be redeemed twice"
+    ],
+    "note": "BTC payout plumbing is a later build, not this code pass. This pass records the claim; the vault deduction and BTC payment happen at the store counter."
+  },
+  "trending": {
+    "items": [
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0D2JGYX3F",
+        "category": "Toys & Games",
+        "name": "Nex Playground Active Play System",
+        "note": "Top Amazon listing sells more than 100,000 units a month; motion-camera console parents are picking for winter.",
+        "rank": 1
+      },
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0GHYFH499",
+        "category": "Toys & Games",
+        "name": "LEGO Pokémon SMART Play: Training House with Pikachu 72164",
+        "note": "Searches for the LEGO Smart Brick up roughly 820% year on year; Pokémon line is the Christmas pick.",
+        "rank": 2
+      },
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0GN45M2TY",
+        "category": "Beauty & Personal Care",
+        "name": "KitschPop Paddle Brush (Haze Blue)",
+        "note": "On Southern Savers' Dec 3 list of what everyone is buying on Amazon this week.",
+        "rank": 3
+      },
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0C768WC78",
+        "category": "Sports & Outdoors",
+        "name": "HydroJug Traveler 40oz Insulated Bottle",
+        "note": "On Southern Savers' Dec 3 list of Amazon's top sellers this week.",
+        "rank": 4
+      },
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0FMTSRKYL",
+        "category": "Home & Kitchen",
+        "name": "Keurig K-Mini Single Serve Coffee Maker",
+        "note": "Listed among the best Amazon Christmas deals (Dec 2) at 44% off.",
+        "rank": 5
+      },
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0B9YHX8DX",
+        "category": "Beauty & Personal Care",
+        "name": "Wonderskin Wonder Blading Lip Stain Masque",
+        "note": "Blew up in TikTok videos; featured in BuzzFeed's December Amazon-finds roundup (Dec 3).",
+        "rank": 6
+      },
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0DDLCLFFX",
+        "category": "Electronics",
+        "name": "DJI Mic Mini Wireless Microphone",
+        "note": "Searches for podcast microphones up 115% this year, per Google's 2026 Holiday 100 report.",
+        "rank": 7
+      },
+      {
+        "amazonUrl": "https://www.amazon.com/dp/B0G7YQGM2L",
+        "category": "Automotive",
+        "name": "HPBS 5000A Jump Starter with Air Compressor",
+        "note": "On Southern Savers' list of what everyone bought on Amazon this past week (Dec 3).",
+        "rank": 8
+      }
+    ],
+    "refreshedAt": "2026-12-08T18:10:19.195Z",
+    "sourceNote": "Roundup-sourced, NOT a live Amazon Movers & Shakers scrape — Amazon blocks the direct fetch. Items were gathered from Southern Savers (Dec 3), BuzzFeed's December Amazon-finds roundup (Dec 3), and Google's 2026 Holiday 100. Ranks are the shelf order, not verified live Movers & Shakers ranks. The daily refresh re-validates this curated list and re-dates it; it does not scrape Amazon."
+  },
+  "version": "1.0.0",
+  "wallet": {
+    "address": "0x6736d2eA9807297F0e56967361B9410854B86a5f",
+    "note": "The House wallet. Verified live from the running store on 2026-12-08. Change it only in Store Setup or here — never invent a wallet address."
+  }
+}
